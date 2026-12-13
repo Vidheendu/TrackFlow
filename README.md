@@ -99,10 +99,6 @@ To test multiple devices, open the application on separate browsers or devices.
 - Tracking notifications and alerts.
 - Database integration for storing location history.
 
-## License
-
-This project is licensed under the MIT License.
-
 ---
 
 **TrackFlow** – Track locations. Monitor movement. Stay connected.
