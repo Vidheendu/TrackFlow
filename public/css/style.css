@@ -460,4 +460,22 @@ body {
         color: #2563EB;
     }
 
+    .brand-icon {
+        width: 48px;
+        height: 48px;
+        background: #DBEAFE;
+        border: 1px solid #BFDBFE;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
 }
