@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TrackFlow | Live GPS Tracking</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">T</div>
+                <div>
+                    <h2>TrackFlow</h2>
+                    <span>LIVE TRACKING SYSTEM</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="section-label">WORKSPACE</p>
+
+                <div class="nav-item active">
+                    <span>◉</span> Live Tracking
+                </div>
+
+                <div class="nav-item">
+                    <span>⌖</span> Locations
+                </div>
+
+                <div class="nav-item">
+                    <span>↗</span> Route History
+                </div>
+            </div>
+
+            <div class="tracking-section">
+                <div class="section-heading">
+                    <p>TRACKING OVERVIEW</p>
+                    <span class="live-dot"></span>
+                </div>
+
+                <div class="stat-card">
+                    <span>Connected Users</span>
+                    <h2 id="user-count">0</h2>
+                    <small>Currently connected</small>
+                </div>
+
+                <div class="user-heading">
+                    <h3>Active Devices</h3>
+                    <span>LIVE</span>
+                </div>
+
+                <div id="user-list" class="user-list">
+                    <div class="empty-state">
+                        Waiting for devices...
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>Admin Panel</strong>
+                    <small>GPS Administrator</small>
+                </div>
+                <span class="online-indicator"></span>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Live Tracking</h1>
+                    <p>Monitor connected devices in real time.</p>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="system-status">
+                        <span class="live-dot"></span>
+                        System Online
+                    </div>
+
+                    <div class="date-label">GPS MONITORING</div>
+                </div>
+            </header>
+
+            <section class="map-section">
+
+                <div class="map-toolbar">
+                    <div>
+                        <span class="toolbar-dot"></span>
+                        <strong>Live Map</strong>
+                        <span class="map-subtitle">Real-time locations</span>
+                    </div>
+
+                    <span class="map-badge">LIVE</span>
+                </div>
+
+                <div id="map"></div>
+
+                <div class="map-legend">
+                    <span class="legend-dot"></span>
+                    Active Device
+                </div>
+
+                <div class="map-bottom-info">
+                    <span>◉</span>
+                    Location updates enabled
+                </div>
+
+            </section>
+
+            <footer class="main-footer">
+                <span>TrackFlow GPS Monitoring</span>
+                <span>Powered by OpenStreetMap</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/script.js"></script>
+
+</body>
+
+</html>
