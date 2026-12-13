@@ -440,4 +440,24 @@ body {
     .map-subtitle {
         display: none;
     }
+
+    .nav-item {
+        width: 100%;
+        border: none;
+        text-align: left;
+        font-family: inherit;
+        font-size: inherit;
+        background: transparent;
+    }
+
+    .nav-item:hover {
+        background: #DCEBFA;
+        color: #2563EB;
+    }
+
+    .nav-item.active {
+        background: #D4E8FF;
+        color: #2563EB;
+    }
+
 }

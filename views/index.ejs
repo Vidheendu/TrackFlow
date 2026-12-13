@@ -4,11 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>TrackFlow | Live GPS Tracking</title>
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
@@ -16,7 +14,6 @@
 
     <div class="dashboard">
 
-        <!-- SIDEBAR -->
         <aside class="sidebar">
 
             <div class="brand">
@@ -30,20 +27,21 @@
             <div class="sidebar-section">
                 <p class="section-label">WORKSPACE</p>
 
-                <div class="nav-item active">
+                <button class="nav-item active" id="live-btn" type="button">
                     <span>◉</span> Live Tracking
-                </div>
+                </button>
 
-                <div class="nav-item">
+                <button class="nav-item" id="locations-btn" type="button">
                     <span>⌖</span> Locations
-                </div>
+                </button>
 
-                <div class="nav-item">
+                <button class="nav-item" id="history-btn" type="button">
                     <span>↗</span> Route History
-                </div>
+                </button>
             </div>
 
             <div class="tracking-section">
+
                 <div class="section-heading">
                     <p>TRACKING OVERVIEW</p>
                     <span class="live-dot"></span>
@@ -61,10 +59,9 @@
                 </div>
 
                 <div id="user-list" class="user-list">
-                    <div class="empty-state">
-                        Waiting for devices...
-                    </div>
+                    <div class="empty-state">Waiting for devices...</div>
                 </div>
+
             </div>
 
             <div class="sidebar-footer">
@@ -78,13 +75,12 @@
 
         </aside>
 
-        <!-- MAIN CONTENT -->
         <main class="main-content">
 
             <header class="topbar">
                 <div>
-                    <h1>Live Tracking</h1>
-                    <p>Monitor connected devices in real time.</p>
+                    <h1 id="page-title">Live Tracking</h1>
+                    <p id="page-description">Monitor connected devices in real time.</p>
                 </div>
 
                 <div class="topbar-right">
@@ -92,7 +88,6 @@
                         <span class="live-dot"></span>
                         System Online
                     </div>
-
                     <div class="date-label">GPS MONITORING</div>
                 </div>
             </header>
@@ -102,11 +97,52 @@
                 <div class="map-toolbar">
                     <div>
                         <span class="toolbar-dot"></span>
-                        <strong>Live Map</strong>
-                        <span class="map-subtitle">Real-time locations</span>
+                        <strong id="map-title">Live Map</strong>
+                        <span class="map-subtitle" id="map-subtitle">Real-time locations</span>
                     </div>
-
                     <span class="map-badge">LIVE</span>
+                </div>
+
+                <!-- Route History Controls -->
+                <div id="route-controls" style="
+                    display: none;
+                    padding: 14px;
+                    background: #EAF4FF;
+                    border-radius: 10px;
+                    margin: 12px 0;
+                    gap: 10px;
+                    align-items: center;
+                    flex-wrap: wrap;
+                ">
+                    <label for="route-device" style="font-weight:600;">
+                        Select Device:
+                    </label>
+
+                    <select id="route-device" style="
+                        padding: 9px;
+                        border: 1px solid #BCD7F5;
+                        border-radius: 7px;
+                        background: white;
+                        color: #334155;
+                        min-width: 180px;
+                    ">
+                        <option value="">No route available</option>
+                    </select>
+
+                    <button id="show-route-btn" type="button" style="
+                        padding: 9px 16px;
+                        background: #2563EB;
+                        color: white;
+                        border: none;
+                        border-radius: 7px;
+                        cursor: pointer;
+                    ">
+                        Show Route
+                    </button>
+
+                    <span id="route-info" style="font-size:12px;color:#475569;">
+                        Select a device to view its route.
+                    </span>
                 </div>
 
                 <div id="map"></div>
